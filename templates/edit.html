@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Letter</title>
+</head>
+
+<body>
+
+    <h1>Edit Letter</h1>
+
+    <form
+        action="{{ url_for('edit_letter',
+                    letter_id=letter['id']) }}"
+        method="POST">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>Envelope label</label>
+
+        <br>
+
+        <input
+            type="text"
+            name="label"
+            value="{{ letter['label'] }}"
+            required>
+
+        <br><br>
+
+        <label>Letter message</label>
+
+        <br>
+
+        <textarea
+            name="message"
+            rows="20"
+            cols="70"
+            required>{{ letter['message'] }}</textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Save changes
+        </button>
+
+        <a href="{{ url_for('admin') }}">
+            Cancel
+        </a>
+
+    </form>
+
+</body>
+</html>

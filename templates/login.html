@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login</title>
+</head>
+
+<body>
+
+    <h1>Admin Login</h1>
+
+    {% if error %}
+        <p style="color: red;">
+            {{ error }}
+        </p>
+    {% endif %}
+
+    <form method="POST">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>Password</label>
+
+        <br><br>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+            autofocus>
+
+        <br><br>
+
+        <button type="submit">
+            Log in
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('home') }}">
+        Back to website
+    </a>
+
+</body>
+</html>

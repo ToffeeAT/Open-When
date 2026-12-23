@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Open When ♡</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Welcome section -->
+
+    <div class="welcome">
+        <div class="love-note">
+
+            <div class="tape"></div>
+
+            <h1 class="line-text">For you, Abs ♡</h1>
+
+            <p>
+                A little piece of me,<br>
+                whenever you need it.
+            </p>
+
+            <p class="signature">with love, Tas ♡</p>
+
+        </div>
+    </div>
+
+
+    <!-- Envelope collection -->
+
+    <div class="letters">
+
+        <div class="letters-heading">
+
+            <h2 class="section-title">
+                <span class="doodle">♡</span>
+                Open when...
+                <span class="doodle">✧</span>
+            </h2>
+
+            <p class="section-subtitle">
+                Whenever you need a little extra love.
+            </p>
+
+        </div>
+
+        <div class="envelopes">
+
+            {% for letter in letters %}
+
+                <button
+                    class="envelope-button"
+                    data-letter="{{ letter['id'] }}">
+
+                    <span class="envelope">
+                        <span class="seal">♥</span>
+                    </span>
+
+                    <span class="envelope-label">
+                        {{ letter['label'] }}
+                    </span>
+
+                </button>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- Spotify mini player -->
+
+    <div class="mini-player">
+
+        <iframe
+            title="Songs for Abs"
+            src="https://open.spotify.com/embed/playlist/34OVY1GCRvUXApYXwtKhXB"
+            width="100%"
+            height="80"
+            allow="autoplay; encrypted-media; clipboard-write">
+        </iframe>
+
+    </div>
+
+
+    <!-- Full-size letter window -->
+
+    <div class="letter-overlay" id="letter-overlay">
+
+        <div class="letter-page">
+
+            <button class="close-letter"
+                    id="close-letter"
+                    aria-label="Close letter">
+                ×
+            </button>
+
+            <p class="letter-decoration">
+                A little piece of me ♡
+            </p>
+
+            <h2 id="letter-title">My dear Abs,</h2>
+
+            <p id="letter-content"></p>
+
+            <p class="letter-signature">
+                With all my love,<br>
+                Tas ♡
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

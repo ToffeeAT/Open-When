@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Open When - Admin</title>
+</head>
+
+<body>
+
+    <h1>Letter Management</h1>
+
+    <form action="{{ url_for('logout') }}"
+          method="POST">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <button type="submit">
+            Log out
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('home') }}">
+        Back to website
+    </a>
+
+    <hr>
+
+    <h2>Add a new letter</h2>
+
+    <form action="{{ url_for('add_letter') }}"
+          method="POST">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>Envelope label</label>
+
+        <br>
+
+        <input
+            type="text"
+            name="label"
+            placeholder="You need a hug"
+            required>
+
+        <br><br>
+
+        <label>Letter message</label>
+
+        <br>
+
+        <textarea
+            name="message"
+            rows="15"
+            cols="70"
+            placeholder="Write your letter here..."
+            required></textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Add letter
+        </button>
+
+    </form>
+
+    <hr>
+
+    <h2>Existing letters ({{ letters|length }})</h2>
+
+    {% for letter in letters %}
+
+        <div>
+
+            <h3>{{ letter['label'] }}</h3>
+
+            <p>{{ letter['message'][:100] }}...</p>
+
+            <a href="{{ url_for('edit_letter',
+                        letter_id=letter['id']) }}">
+                Edit
+            </a>
+
+            <form
+                action="{{ url_for('delete_letter',
+                            letter_id=letter['id']) }}"
+                method="POST"
+                style="display: inline;"
+                onsubmit="return confirm('Delete this letter?');">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit">
+                    Delete
+                </button>
+
+            </form>
+
+        </div>
+
+        <hr>
+
+    {% else %}
+
+        <p>No letters yet.</p>
+
+    {% endfor %}
+
+</body>
+</html>
